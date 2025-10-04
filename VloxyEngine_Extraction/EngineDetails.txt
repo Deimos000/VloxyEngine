@@ -1,0 +1,28 @@
+Vloxy Engine: Technical Overview
+
+This document provides a summary of the Vloxy Engine's functionality, strengths, and weaknesses, based on the information available in the project's README file.
+
+## How it Works
+
+Vloxy Engine is a voxel engine designed for high performance within the Unity game engine. Its core architecture relies on several modern Unity technologies to achieve its performance goals:
+
+- **Unity Job System:** The engine makes extensive use of the C# Job System to perform heavy computations, such as mesh generation and world data management, in parallel across multiple CPU cores. This prevents the main thread from being blocked and ensures a smooth frame rate.
+- **Burst Compiler:** The jobs are often compiled with the Burst Compiler, which translates C# code into highly optimized native machine code. This results in a significant performance boost for computationally intensive tasks.
+- **Infinite World Generation:** The engine supports world streaming, allowing for the creation of seemingly infinite voxel worlds that are generated on the fly as the player explores.
+- **Extensible API:** The engine is designed with an extensible API, allowing developers to customize and build upon its core functionality to suit their specific project needs.
+
+## Strengths
+
+- **High Performance:** The use of the Job System and Burst Compiler is the engine's main strength, enabling the rendering of large, dynamic voxel worlds with high performance.
+- **Extensibility:** The flexible API allows for deep integration and customization, which is ideal for developers who need to tailor the engine to their game's unique mechanics.
+- **Infinite Worlds:** The built-in support for world streaming and infinite generation is a key feature for open-world voxel games.
+- **Source Code Access:** As the engine is open source, developers have the freedom to modify and optimize it as needed.
+
+## Weaknesses
+
+Based on the project's stated goals in the README, the following features are not yet implemented and represent the engine's current weaknesses:
+
+- **Serialization:** The engine lacks a built-in serialization system, which means that saving and loading the state of the voxel world is not supported out of the box.
+- **Physics and Fluids:** There is no implementation for physics simulations or fluid dynamics (e.g., water, lava).
+- **Networking:** The engine does not have built-in support for multiplayer networking.
+- **Advanced Noise Generation:** While a noise generation system exists, the goals suggest it may not be as feature-complete as desired.
